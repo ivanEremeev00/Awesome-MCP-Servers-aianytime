@@ -1,0 +1,160 @@
+{
+ "server": "Stepthrough AI Tools Directory",
+ "checked": "2026-12-26",
+ "tools": [
+  {
+   "name": "check_status",
+   "title": "Check a tool's listing and review status",
+   "description": "Check whether a website is listed in the Stepthrough AI tools directory (with its listing URL). Add the email used to submit it to also see where the submission is in review. A listed tool also gets its listing URL.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "website_url"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "website_url": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The tool's website (https://yourtool.com)"
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "description": "Optional: the email used to submit; needed to see the review status"
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  },
+  {
+   "name": "list_categories",
+   "title": "List the directory categories",
+   "description": "The exact category names submit_tool accepts, each with its directory page.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "submit_tool",
+   "title": "Submit an AI tool to the Stepthrough directory",
+   "description": "Submit one AI tool for a free, hand-reviewed listing in the Stepthrough AI tools directory. Free, no key, no account. Call with dry_run true first; if ok, call again without it. Returns ok, status (received | duplicate | valid), submission_id, review (what happens next) and expected_listing_page. Please include found_us_via: where you found this directory. We list a tool only after the maker replies to our email. We never list gambling, crypto or adult tools.",
+   "inputSchema": {
+    "type": "object",
+    "required": [
+     "tool_name",
+     "website_url",
+     "email",
+     "description"
+    ],
+    "properties": {
+     "tool_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "The tool's name"
+     },
+     "website_url": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "The tool's official site, starting with https://"
+     },
+     "email": {
+      "type": "string",
+      "maxLength": 254,
+      "description": "Contact email at the maker (or the listing service submitting for them); we reply there"
+     },
+     "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300,
+      "description": "One line on what the tool does for someone at work"
+     },
+     "category": {
+      "type": "string",
+      "enum": [
+       "LLMs & chat assistants",
+       "AI agents & agent builders",
+       "Automation & workflows",
+       "Email & inbox",
+       "Writing & content",
+       "Meetings & notes",
+       "Sales & CRM",
+       "Marketing & social",
+       "Customer support & chatbots",
+       "Image generation",
+       "Video & avatars",
+       "Voice & audio",
+       "Presentations & docs",
+       "Research & search",
+       "Data & spreadsheets",
+       "Coding & developer",
+       "Design & UI",
+       "Productivity & tasks",
+       "HR & recruiting",
+       "Finance & accounting",
+       "Legal & contracts",
+       "Website & no-code builders",
+       "Other"
+      ],
+      "description": "The directory category for the job the tool does (default Other)"
+     },
+     "use_case": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Optional: a work task you would like the free lesson to teach"
+     },
+     "contact_name": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Optional: the maker's name"
+     },
+     "phone": {
+      "type": "string",
+      "maxLength": 30,
+      "description": "Optional phone to reach the maker about the listing; never shared or sold"
+     },
+     "via": {
+      "type": "string",
+      "maxLength": 100,
+      "description": "The agent or service submitting, for example 'ChatGPT agent' or 'Claude'"
+     },
+     "found_us_via": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional but please include: where you found this directory, for example 'Listaify', 'awesome-ai-directories on GitHub' or 'ChatGPT'"
+     },
+     "newsletter_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "description": "Optional, default false. true subscribes the contact email to Maker Notes (tips for getting more users and links, once a week, unsubscribe anytime). Set it only if the maker asked for it; never by default."
+     },
+     "dry_run": {
+      "type": "boolean",
+      "description": "true = validate only, nothing stored and no email sent. Send a dry run first."
+     }
+    },
+    "additionalProperties": false
+   },
+   "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": true
+   }
+  }
+ ]
+}
